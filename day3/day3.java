@@ -1,11 +1,11 @@
 package day3;
 
-import java.io.*;
 import java.util.*;
 
 public class day3 {
   public static void main(String[] args) {
-    ArrayList<String> gridLines = readFile("/Users/max/Documents/dev/advent-of-code-2026/day3/input.txt");
+    FileReader fr = new FileReader(3, "input.txt");
+    ArrayList<String> gridLines = fr.readFile();
 
     char[][] grid = new char[gridLines.size()][gridLines.size()];
     for (int i = 0; i < gridLines.size(); i++) {
@@ -13,21 +13,6 @@ public class day3 {
     }
 
     System.out.println(numSquares(grid));
-  }
-
-  public static ArrayList<String> readFile(String filePath) {
-    ArrayList<String> lines = new ArrayList<>();
-
-    File file = new File(filePath);
-    try (Scanner sc = new Scanner(file)) {
-      while (sc.hasNext()) {
-       lines.add(sc.next());
-      }
-    } catch (FileNotFoundException e) {
-      e.printStackTrace();
-    }
-
-    return lines;
   }
 
   private static int numSquares(char[][] grid) {
